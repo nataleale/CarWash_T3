@@ -46,6 +46,7 @@
     <Compile Include="logMaterial.cs" />
     <Compile Include="logMetodoPago.cs" />
     <Compile Include="logProveedor.cs" />
+    <Compile Include="logServicioLavado.cs" />
     <Compile Include="logVehiculo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

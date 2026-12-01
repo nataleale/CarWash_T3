@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="entServicioLavado.cs" />
     <Compile Include="entCliente.cs" />
     <Compile Include="entDiagnostico.cs" />
     <Compile Include="entEmpleado.cs" />
