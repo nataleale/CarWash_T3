@@ -22,5 +22,7 @@ namespace CapaDatos
 
         public decimal precioLavado { get; set; }
 
+        public string placa { get; set; }
+
     }
 }
