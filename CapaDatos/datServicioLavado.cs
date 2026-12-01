@@ -8,21 +8,69 @@ namespace CapaDatos
 {
     public  class datServicioLavado
     {
-        public int idRegSerLavado { get; set; }
+        private static readonly datServicioLavado _instancia = new datServicioLavado();
 
-        public DateTime fechaLavado { get; set; }
+        public static datServicioLavado Instancia
+        {
+            get { return datServicioLavado._instancia; }
+        }
 
-        public int idVehiculo { get; set; }
 
-        public int idEmpleado { get; set; }
 
-        public int idTipoLavado { get; set; }
+        ////////////////////// Listado
+        public List<entServicioLavado> ListarServicioLavado()
+        {
+            List<entServicioLavado> lista = new List<entServicioLavado>();
 
-        public string obserLavado { get; set; }
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("spListarServicioLavado", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cn.Open();
 
-        public decimal precioLavado { get; set; }
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        entServicioLavado o = new entServicioLavado();
 
-        public string placa { get; set; }
+                        o.idRegSerLavado = Convert.ToInt32(dr["idRegSerLavado"]);
+                        o.fechaLavado = Convert.ToDateTime(dr["fechaLavado"]);
+                        o.idVehiculo = Convert.ToInt32(dr["idVehiculo"]);
+                        o.idEmpleado = Convert.ToInt32(dr["idEmpleado"]);
+                        o.idTipoLavado = Convert.ToInt32(dr["idTipoLavado"]);
+                        o.obserLavado = dr["obserLavado"].ToString();
+                        o.precioLavado = Convert.ToDecimal(dr["precioLavado"]);
+                        o.placa = dr["placa"].ToString();
+
+                        lista.Add(o);
+                    }
+                }
+            }
+
+            return lista;
+        }
+
+        ////////////////////// Insertar
+        public Boolean InsertarServicioLavado(entServicioLavado o)
+        {
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("spInsertarServicioLavado", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@fechaLavado", o.fechaLavado);
+                cmd.Parameters.AddWithValue("@idVehiculo", o.idVehiculo);
+                cmd.Parameters.AddWithValue("@idEmpleado", o.idEmpleado);
+                cmd.Parameters.AddWithValue("@idTipoLavado", o.idTipoLavado);
+                cmd.Parameters.AddWithValue("@obserLavado", o.obserLavado);
+                cmd.Parameters.AddWithValue("@precioLavado", o.precioLavado);
+
+                cn.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
 
     }
 }
