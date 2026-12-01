@@ -42,6 +42,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="entCliente.cs" />
+    <Compile Include="entCotizacion.cs" />
+    <Compile Include="entDetalleItem.cs" />
     <Compile Include="entDiagnostico.cs" />
     <Compile Include="entEmpleado.cs" />
     <Compile Include="entMaterial.cs" />
