@@ -82,9 +82,6 @@
     <Compile Include="MantenedorMetodoPago.Designer.cs">
       <DependentUpon>MantenedorMetodoPago.cs</DependentUpon>
     </Compile>
-    <Compile Include="MantenedorProveedor.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="MantenedorVehiculo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -116,9 +113,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MantenedorMetodoPago.resx">
       <DependentUpon>MantenedorMetodoPago.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MantenedorProveedor.resx">
-      <DependentUpon>MantenedorProveedor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MantenedorVehiculo.resx">
       <DependentUpon>MantenedorVehiculo.cs</DependentUpon>
