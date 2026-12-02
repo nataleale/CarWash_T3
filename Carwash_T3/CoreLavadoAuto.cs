@@ -222,7 +222,10 @@ namespace Carwash_T3
             dgvServiciosLavado.Columns["precioLavado"].HeaderText = "Precio";
         }
 
-
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            Limpiar();
+        }
     }
     
 }
