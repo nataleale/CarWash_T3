@@ -265,5 +265,10 @@ namespace Carwash_T3
         {
 
         }
+
+        private void txtIdCliente_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

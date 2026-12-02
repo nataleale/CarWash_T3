@@ -1,4 +1,7 @@
-﻿using System;
+﻿using CapaEntidad;
+using CapaIdentidad;
+using CapaLogica;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,8 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using CapaLogica;
-using CapaIdentidad;
 
 
 
@@ -28,7 +29,8 @@ namespace Carwash_T3
             CargarClientes();
             CargarEmpleados();
             CargarTiposLavado();
-            
+            CargarServiciosLavado();
+
         }
 
         private void CargarClientes()
@@ -85,18 +87,29 @@ namespace Carwash_T3
         {
             cboxVehiculo.DataSource = null;
 
-            cboxVehiculo.DisplayMember = "placa";
+            cboxVehiculo.DisplayMember = "modelo";
             cboxVehiculo.ValueMember = "idVehiculo";
 
             cboxVehiculo.DataSource =
                 logVehiculo.Instancia.ListarVehiculosPorCliente(idCliente);
 
             cboxVehiculo.SelectedIndex = -1;
+
+            txtPlaca.Clear();
         }
 
         private void cboxVehiculo_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (cboxVehiculo.SelectedIndex == -1 ||
+              cboxVehiculo.SelectedItem == null)
+            {
+                txtPlaca.Clear();
+                return;
+            }
 
+            entVehiculo vehiculo = (entVehiculo)cboxVehiculo.SelectedItem;
+
+            txtPlaca.Text = vehiculo.placa;
         }
 
         private void cboxCliente_SelectedIndexChanged(object sender, EventArgs e)
@@ -154,7 +167,7 @@ namespace Carwash_T3
                 MessageBox.Show("Servicio de lavado registrado correctamente",
                     "Registro exitoso", MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-
+                CargarServiciosLavado();
                 Limpiar();
             }
             else
@@ -183,6 +196,33 @@ namespace Carwash_T3
 
             dtpFecContratacion.Value = DateTime.Now;
         }
+
+
+        private void CargarServiciosLavado()
+        {
+            dgvServiciosLavado.DataSource = null;
+            dgvServiciosLavado.AutoGenerateColumns = true;
+
+            dgvServiciosLavado.DataSource =
+                logServicioLavado.Instancia.ListarServicioLavado();
+
+            // Ocultar identificadores
+            dgvServiciosLavado.Columns["idRegSerLavado"].Visible = false;
+            dgvServiciosLavado.Columns["idVehiculo"].Visible = false;
+            dgvServiciosLavado.Columns["idEmpleado"].Visible = false;
+            dgvServiciosLavado.Columns["idTipoLavado"].Visible = false;
+
+            // Cambiar encabezados
+            dgvServiciosLavado.Columns["fechaLavado"].HeaderText = "Fecha";
+            dgvServiciosLavado.Columns["razonSocial"].HeaderText = "Cliente";
+            dgvServiciosLavado.Columns["placa"].HeaderText = "Placa";
+            dgvServiciosLavado.Columns["nombreEmpleado"].HeaderText = "Empleado";
+            dgvServiciosLavado.Columns["nombreLavado"].HeaderText = "Tipo de lavado";
+            dgvServiciosLavado.Columns["obserLavado"].HeaderText = "Observaciones";
+            dgvServiciosLavado.Columns["precioLavado"].HeaderText = "Precio";
+        }
+
+
     }
     
 }
