@@ -23,5 +23,10 @@ namespace CapaIdentidad
         public decimal precioLavado { get; set; }
 
         public string placa { get; set; }
+
+        public string razonSocial { get; set; }
+        public string nombreEmpleado { get; set; }
+        public string nombreLavado { get; set; }
+
     }
 }

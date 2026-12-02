@@ -136,8 +136,10 @@
             // 
             // txtCodigoLavado
             // 
+            this.txtCodigoLavado.BackColor = System.Drawing.SystemColors.Control;
             this.txtCodigoLavado.Location = new System.Drawing.Point(6, 34);
             this.txtCodigoLavado.Name = "txtCodigoLavado";
+            this.txtCodigoLavado.ReadOnly = true;
             this.txtCodigoLavado.Size = new System.Drawing.Size(204, 20);
             this.txtCodigoLavado.TabIndex = 29;
             // 

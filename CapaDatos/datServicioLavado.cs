@@ -41,9 +41,14 @@ namespace CapaDatos
                         o.idVehiculo = Convert.ToInt32(dr["idVehiculo"]);
                         o.idEmpleado = Convert.ToInt32(dr["idEmpleado"]);
                         o.idTipoLavado = Convert.ToInt32(dr["idTipoLavado"]);
+
+                        o.razonSocial = dr["razonSocial"].ToString();
+                        o.placa = dr["placa"].ToString();
+                        o.nombreEmpleado = dr["nombreEmpleado"].ToString();
+                        o.nombreLavado = dr["nombreLavado"].ToString();
+
                         o.obserLavado = dr["obserLavado"].ToString();
                         o.precioLavado = Convert.ToDecimal(dr["precioLavado"]);
-                        o.placa = dr["placa"].ToString();
 
                         lista.Add(o);
                     }

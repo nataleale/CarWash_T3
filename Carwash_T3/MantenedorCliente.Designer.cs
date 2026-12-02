@@ -59,7 +59,7 @@
             // btnCerrar
             // 
             this.btnCerrar.Location = new System.Drawing.Point(618, 405);
-            this.btnCerrar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCerrar.Margin = new System.Windows.Forms.Padding(2);
             this.btnCerrar.Name = "btnCerrar";
             this.btnCerrar.Size = new System.Drawing.Size(93, 31);
             this.btnCerrar.TabIndex = 27;
@@ -70,7 +70,7 @@
             // btnCancelar
             // 
             this.btnCancelar.Location = new System.Drawing.Point(415, 405);
-            this.btnCancelar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCancelar.Margin = new System.Windows.Forms.Padding(2);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(93, 31);
             this.btnCancelar.TabIndex = 26;
@@ -81,7 +81,7 @@
             // btnEditar
             // 
             this.btnEditar.Location = new System.Drawing.Point(126, 405);
-            this.btnEditar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEditar.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditar.Name = "btnEditar";
             this.btnEditar.Size = new System.Drawing.Size(93, 31);
             this.btnEditar.TabIndex = 25;
@@ -108,9 +108,9 @@
             this.grpDatos.Controls.Add(this.txtRazonSocial);
             this.grpDatos.Controls.Add(this.txtIdCliente);
             this.grpDatos.Location = new System.Drawing.Point(25, 234);
-            this.grpDatos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDatos.Margin = new System.Windows.Forms.Padding(2);
             this.grpDatos.Name = "grpDatos";
-            this.grpDatos.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDatos.Padding = new System.Windows.Forms.Padding(2);
             this.grpDatos.Size = new System.Drawing.Size(691, 167);
             this.grpDatos.TabIndex = 21;
             this.grpDatos.TabStop = false;
@@ -129,7 +129,7 @@
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(457, 95);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(2);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(191, 20);
             this.txtEmail.TabIndex = 23;
@@ -137,7 +137,7 @@
             // txtDireccion
             // 
             this.txtDireccion.Location = new System.Drawing.Point(131, 100);
-            this.txtDireccion.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDireccion.Margin = new System.Windows.Forms.Padding(2);
             this.txtDireccion.Name = "txtDireccion";
             this.txtDireccion.Size = new System.Drawing.Size(188, 20);
             this.txtDireccion.TabIndex = 22;
@@ -165,7 +165,7 @@
             // dtpFecRegCliente
             // 
             this.dtpFecRegCliente.Location = new System.Drawing.Point(131, 133);
-            this.dtpFecRegCliente.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpFecRegCliente.Margin = new System.Windows.Forms.Padding(2);
             this.dtpFecRegCliente.Name = "dtpFecRegCliente";
             this.dtpFecRegCliente.Size = new System.Drawing.Size(188, 20);
             this.dtpFecRegCliente.TabIndex = 19;
@@ -184,7 +184,7 @@
             // 
             this.chkEstadoCliente.AutoSize = true;
             this.chkEstadoCliente.Location = new System.Drawing.Point(457, 130);
-            this.chkEstadoCliente.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.chkEstadoCliente.Margin = new System.Windows.Forms.Padding(2);
             this.chkEstadoCliente.Name = "chkEstadoCliente";
             this.chkEstadoCliente.Size = new System.Drawing.Size(56, 17);
             this.chkEstadoCliente.TabIndex = 17;
@@ -234,7 +234,7 @@
             // txtTelefono
             // 
             this.txtTelefono.Location = new System.Drawing.Point(457, 61);
-            this.txtTelefono.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtTelefono.Margin = new System.Windows.Forms.Padding(2);
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(191, 20);
             this.txtTelefono.TabIndex = 12;
@@ -242,7 +242,7 @@
             // txtDocumento
             // 
             this.txtDocumento.Location = new System.Drawing.Point(131, 66);
-            this.txtDocumento.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDocumento.Margin = new System.Windows.Forms.Padding(2);
             this.txtDocumento.Name = "txtDocumento";
             this.txtDocumento.Size = new System.Drawing.Size(188, 20);
             this.txtDocumento.TabIndex = 11;
@@ -250,7 +250,7 @@
             // txtRazonSocial
             // 
             this.txtRazonSocial.Location = new System.Drawing.Point(457, 29);
-            this.txtRazonSocial.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtRazonSocial.Margin = new System.Windows.Forms.Padding(2);
             this.txtRazonSocial.Name = "txtRazonSocial";
             this.txtRazonSocial.Size = new System.Drawing.Size(191, 20);
             this.txtRazonSocial.TabIndex = 10;
@@ -258,11 +258,12 @@
             // txtIdCliente
             // 
             this.txtIdCliente.Location = new System.Drawing.Point(131, 32);
-            this.txtIdCliente.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtIdCliente.Margin = new System.Windows.Forms.Padding(2);
             this.txtIdCliente.Name = "txtIdCliente";
             this.txtIdCliente.ReadOnly = true;
             this.txtIdCliente.Size = new System.Drawing.Size(186, 20);
             this.txtIdCliente.TabIndex = 9;
+            this.txtIdCliente.TextChanged += new System.EventHandler(this.txtIdCliente_TextChanged);
             // 
             // dgvCliente
             // 
@@ -270,7 +271,7 @@
             this.dgvCliente.AllowUserToDeleteRows = false;
             this.dgvCliente.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCliente.Location = new System.Drawing.Point(25, 20);
-            this.dgvCliente.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvCliente.Margin = new System.Windows.Forms.Padding(2);
             this.dgvCliente.MultiSelect = false;
             this.dgvCliente.Name = "dgvCliente";
             this.dgvCliente.ReadOnly = true;
@@ -286,7 +287,7 @@
             // btnNuevo
             // 
             this.btnNuevo.Location = new System.Drawing.Point(25, 405);
-            this.btnNuevo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnNuevo.Margin = new System.Windows.Forms.Padding(2);
             this.btnNuevo.Name = "btnNuevo";
             this.btnNuevo.Size = new System.Drawing.Size(93, 31);
             this.btnNuevo.TabIndex = 22;
@@ -297,7 +298,7 @@
             // btnGuardar
             // 
             this.btnGuardar.Location = new System.Drawing.Point(224, 405);
-            this.btnGuardar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnGuardar.Margin = new System.Windows.Forms.Padding(2);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(93, 31);
             this.btnGuardar.TabIndex = 23;
@@ -308,7 +309,7 @@
             // btnDeshabilitar
             // 
             this.btnDeshabilitar.Location = new System.Drawing.Point(321, 405);
-            this.btnDeshabilitar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnDeshabilitar.Margin = new System.Windows.Forms.Padding(2);
             this.btnDeshabilitar.Name = "btnDeshabilitar";
             this.btnDeshabilitar.Size = new System.Drawing.Size(93, 32);
             this.btnDeshabilitar.TabIndex = 24;
@@ -329,7 +330,7 @@
             this.Controls.Add(this.btnNuevo);
             this.Controls.Add(this.btnGuardar);
             this.Controls.Add(this.btnDeshabilitar);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "MantenedorCliente";
             this.Text = "MantenedorCliente";
             this.Load += new System.EventHandler(this.MantenedorCliente_Load);
