@@ -65,7 +65,8 @@ namespace CapaDatos
                 cmd.Parameters.AddWithValue("@idVehiculo", o.idVehiculo);
                 cmd.Parameters.AddWithValue("@idEmpleado", o.idEmpleado);
                 cmd.Parameters.AddWithValue("@idTipoLavado", o.idTipoLavado);
-                cmd.Parameters.AddWithValue("@obserLavado", o.obserLavado);
+                cmd.Parameters.AddWithValue("@obserLavado",
+                                        (object)o.obserLavado ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@precioLavado", o.precioLavado);
 
                 cn.Open();

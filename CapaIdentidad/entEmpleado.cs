@@ -16,5 +16,14 @@ namespace CapaIdentidad
         public string cargo { get; set; }
         public DateTime fecContratacion { get; set; }
         public bool estEmpleado { get; set; }
+
+        public string nombreCompleto
+        {
+            get { return nombres + " " + apellidos; }
+        }
     }
+
+
+
+
 }

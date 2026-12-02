@@ -26,6 +26,8 @@ namespace CapaLogica
         {
             return datVehiculo.Instancia.ListarVehiculo();
         }
+
+
         /// inserta
         public Boolean InsertaVehiculo(entVehiculo o)
         {
@@ -42,5 +44,11 @@ namespace CapaLogica
             return datVehiculo.Instancia.DeshabilitarVehiculo(o);
         }
         #endregion metodos
+
+        /// Listado de vehículos por cliente
+        public List<entVehiculo> ListarVehiculosPorCliente(int idCliente)
+        {
+            return datVehiculo.Instancia.ListarVehiculosPorCliente(idCliente);
+        }
     }
 }

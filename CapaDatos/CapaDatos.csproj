@@ -51,6 +51,7 @@
     <Compile Include="datMetodoPago.cs" />
     <Compile Include="datProveedor.cs" />
     <Compile Include="datServicioLavado.cs" />
+    <Compile Include="datTipoLavado.cs" />
     <Compile Include="datVehiculo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -50,6 +50,7 @@
     <Compile Include="entMetodoPago.cs" />
     <Compile Include="entProveedor.cs" />
     <Compile Include="entServicioLavado.cs" />
+    <Compile Include="entTipoLavado.cs" />
     <Compile Include="entVehiculo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

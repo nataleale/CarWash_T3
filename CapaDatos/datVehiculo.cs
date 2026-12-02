@@ -74,6 +74,43 @@ namespace CapaDatos
             }
         }
 
+        public List<entVehiculo> ListarVehiculosPorCliente(int idCliente)
+        {
+            List<entVehiculo> lista = new List<entVehiculo>();
+
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("spListarVehiculosPorCliente", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@idCliente", idCliente);
+
+                cn.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        entVehiculo o = new entVehiculo();
+
+                        o.idVehiculo = Convert.ToInt32(dr["idVehiculo"]);
+                        o.placa = dr["placa"].ToString();
+                        o.marca = dr["marca"].ToString();
+                        o.modelo = dr["modelo"].ToString();
+                        o.color = dr["color"].ToString();
+                        o.anio = Convert.ToInt32(dr["anio"]);
+                        o.tipoVehiculo = dr["tipoVehiculo"].ToString();
+                        o.idCliente = Convert.ToInt32(dr["idCliente"]);
+                        o.estVehiculo = Convert.ToBoolean(dr["estVehiculo"]);
+
+                        lista.Add(o);
+                    }
+                }
+            }
+
+            return lista;
+        }
+
         ////////////////////// Editar
         public Boolean EditarVehiculo(entVehiculo o)
         {
