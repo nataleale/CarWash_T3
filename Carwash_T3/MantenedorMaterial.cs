@@ -136,30 +136,7 @@ namespace Carwash_T3
             return true;
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            entMaterial o;
-            if (!TryObtener(out o)) return;
-            try
-            {
-                bool ok = esNuevo ? logMaterial.Instancia.InsertaMaterial(o) : logMaterial.Instancia.EditaMaterial(o);
-                if (ok)
-                    MessageBox.Show("Registro guardado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                else
-                    MessageBox.Show("No se pudo guardar el registro.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            catch (Exception ex)
-            {
-                if (ex.Message.Contains("UNIQUE") || ex.Message.Contains("duplicate"))
-                    MessageBox.Show("Ya existe un registro con el mismo dato único (documento, RUC, DNI, placa o nombre).", "Duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                else
-                    MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            grpDatos.Enabled = false;
-            ActualizarBotones(false);
-            listarMaterial();
-        }
+        
 
         private void btnNuevo_Click(object sender, EventArgs e)
         {
@@ -252,6 +229,49 @@ namespace Carwash_T3
             if (o != null) MostrarEnControles(o);
         }
 
+        private void btnGuardar_Click(object sender, EventArgs e)
+        {
+            entMaterial o;
 
+            if (!TryObtener(out o))
+                return;
+
+            try
+            {
+                bool resultado = esNuevo
+                    ? logMaterial.Instancia.InsertaMaterial(o)
+                    : logMaterial.Instancia.EditaMaterial(o);
+
+                if (!resultado)
+                {
+                    MessageBox.Show(
+                        "No se pudo guardar el material.",
+                        "Aviso",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                MessageBox.Show(
+                    "Material guardado correctamente.",
+                    "Éxito",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                grpDatos.Enabled = false;
+                ActualizarBotones(false);
+
+                listarMaterial();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al guardar: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
     }
 }
