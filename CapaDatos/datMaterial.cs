@@ -41,11 +41,17 @@ namespace CapaDatos
                     {
                         entMaterial o = new entMaterial();
                         o.idMaterial = Convert.ToInt32(dr["idMaterial"]);
+                        o.nombre = dr["nombre"].ToString();
                         o.descripcion = dr["descripcion"].ToString();
+                        o.unidadMedida = dr["unidadMedida"].ToString();
+                        o.categoria = dr["categoria"].ToString();
+                        o.precioCompra = Convert.ToDecimal(dr["precioCompra"]);
+                        o.precioVenta = Convert.ToDecimal(dr["precioVenta"]);
                         o.stock = Convert.ToDecimal(dr["stock"]);
-                        o.precio = Convert.ToDecimal(dr["precio"]);
-                        o.fecRegMaterial = Convert.ToDateTime(dr["fecRegMaterial"]);
+                        o.stockMinimo = Convert.ToInt32(dr["stockMinimo"]);
+                        o.idProveedor = Convert.ToInt32(dr["idProveedor"]);
                         o.estMaterial = Convert.ToBoolean(dr["estMaterial"]);
+                        o.proveedorNombre = dr["proveedorNombre"].ToString();
                         lista.Add(o);
                     }
                 }
@@ -60,10 +66,15 @@ namespace CapaDatos
             using (SqlCommand cmd = new SqlCommand("spInsertarMaterial", cn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@nombre", (object)o.nombre ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@descripcion", (object)o.descripcion ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@unidadMedida", (object)o.unidadMedida ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@categoria", (object)o.categoria ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@precioCompra", o.precioCompra);
+                cmd.Parameters.AddWithValue("@precioVenta", o.precioVenta);
                 cmd.Parameters.AddWithValue("@stock", o.stock);
-                cmd.Parameters.AddWithValue("@precio", o.precio);
-                cmd.Parameters.AddWithValue("@fecRegMaterial", o.fecRegMaterial);
+                cmd.Parameters.AddWithValue("@stockMinimo", o.stockMinimo);
+                cmd.Parameters.AddWithValue("@idProveedor", o.idProveedor);
                 cmd.Parameters.AddWithValue("@estMaterial", o.estMaterial);
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;
@@ -78,10 +89,15 @@ namespace CapaDatos
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@idMaterial", o.idMaterial);
+                cmd.Parameters.AddWithValue("@nombre", (object)o.nombre ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@descripcion", (object)o.descripcion ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@unidadMedida", (object)o.unidadMedida ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@categoria", (object)o.categoria ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@precioCompra", o.precioCompra);
+                cmd.Parameters.AddWithValue("@precioVenta", o.precioVenta);
                 cmd.Parameters.AddWithValue("@stock", o.stock);
-                cmd.Parameters.AddWithValue("@precio", o.precio);
-                cmd.Parameters.AddWithValue("@fecRegMaterial", o.fecRegMaterial);
+                cmd.Parameters.AddWithValue("@stockMinimo", o.stockMinimo);
+                cmd.Parameters.AddWithValue("@idProveedor", o.idProveedor);
                 cmd.Parameters.AddWithValue("@estMaterial", o.estMaterial);
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;
