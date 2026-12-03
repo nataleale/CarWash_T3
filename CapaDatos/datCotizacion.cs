@@ -86,7 +86,24 @@ namespace CapaDatos
                 cmd.ExecuteNonQuery();
             }
         }
+        public DataTable ListarServicios()
+        {
+            DataTable dt = new DataTable();
 
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("spListarServicio", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cn.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    dt.Load(dr);
+                }
+            }
+
+            return dt;
+        }
         #endregion metodos
     }
 }

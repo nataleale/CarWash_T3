@@ -42,6 +42,10 @@ namespace CapaLogica
         {
             datCotizacion.Instancia.Responder(idCotizacion, aceptada);
         }
+        public DataTable ListarServicios()
+        {
+            return datCotizacion.Instancia.ListarServicios();
+        }
         #endregion metodos
     }
 }
