@@ -61,23 +61,33 @@ namespace CapaDatos
         ////////////////////// Insertar
         public Boolean InsertarServicioLavado(entServicioLavado o)
         {
-            using (SqlConnection cn = Conexion.Instancia.Conectar())
-            using (SqlCommand cmd = new SqlCommand("spInsertarServicioLavado", cn))
+            try
             {
-                cmd.CommandType = CommandType.StoredProcedure;
+                using (SqlConnection cn = Conexion.Instancia.Conectar())
+                using (SqlCommand cmd = new SqlCommand("spInsertarServicioLavado", cn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@fechaLavado", o.fechaLavado);
-                cmd.Parameters.AddWithValue("@idVehiculo", o.idVehiculo);
-                cmd.Parameters.AddWithValue("@idEmpleado", o.idEmpleado);
-                cmd.Parameters.AddWithValue("@idTipoLavado", o.idTipoLavado);
-                cmd.Parameters.AddWithValue("@obserLavado",
-                                        (object)o.obserLavado ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@precioLavado", o.precioLavado);
+                    cmd.Parameters.AddWithValue("@fechaLavado", o.fechaLavado);
+                    cmd.Parameters.AddWithValue("@idVehiculo", o.idVehiculo);
+                    cmd.Parameters.AddWithValue("@idEmpleado", o.idEmpleado);
+                    cmd.Parameters.AddWithValue("@idTipoLavado", o.idTipoLavado);
+                    cmd.Parameters.AddWithValue("@obserLavado",
+                        (object)o.obserLavado ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@precioLavado", o.precioLavado);
 
-                cn.Open();
+                    cn.Open();
 
-                return cmd.ExecuteNonQuery() > 0;
+                    cmd.ExecuteNonQuery();
+
+                    return true;
+                }
             }
+            catch (Exception ex)
+            {
+                throw new Exception("Error en datServicioLavado: " + ex.Message);
+            }
+
         }
 
     }

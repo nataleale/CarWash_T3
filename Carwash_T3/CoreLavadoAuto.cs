@@ -133,51 +133,53 @@ namespace Carwash_T3
 
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
-            // Validar selección de datos
             if (cboxCliente.SelectedIndex == -1 ||
-                cboxVehiculo.SelectedIndex == -1 ||
-                cboxEmpleado.SelectedIndex == -1 ||
-                cboxTipoLavado.SelectedIndex == -1)
+         cboxVehiculo.SelectedIndex == -1 ||
+         cboxEmpleado.SelectedIndex == -1 ||
+         cboxTipoLavado.SelectedIndex == -1)
             {
                 MessageBox.Show("Debe seleccionar todos los datos del servicio",
                     "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Crear objeto de servicio
             entServicioLavado o = new entServicioLavado();
 
             o.fechaLavado = dtpFecContratacion.Value;
             o.idVehiculo = Convert.ToInt32(cboxVehiculo.SelectedValue);
             o.idEmpleado = Convert.ToInt32(cboxEmpleado.SelectedValue);
             o.idTipoLavado = Convert.ToInt32(cboxTipoLavado.SelectedValue);
-            o.obserLavado = string.IsNullOrWhiteSpace(txtObservaciones.Text)
-                            ? null
-                            : txtObservaciones.Text.Trim();
 
-            // Obtener precio del tipo de lavado
+            o.obserLavado = string.IsNullOrWhiteSpace(txtObservaciones.Text)
+                ? null
+                : txtObservaciones.Text.Trim();
+
             entTipoLavado tipo = (entTipoLavado)cboxTipoLavado.SelectedItem;
             o.precioLavado = tipo.precioLavado;
 
-            // Registrar en SQL Server
-            bool registrado = logServicioLavado.Instancia.InsertarServicioLavado(o);
-
-            if (registrado)
+            try
             {
-                MessageBox.Show("Servicio de lavado registrado correctamente",
-                    "Registro exitoso", MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-                CargarServiciosLavado();
-                Limpiar();
+                bool registrado = logServicioLavado.Instancia.InsertarServicioLavado(o);
+
+                if (registrado)
+                {
+                    MessageBox.Show("Servicio de lavado registrado correctamente",
+                        "Registro exitoso", MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    CargarServiciosLavado();
+                    Limpiar();
+                }
+                else
+                {
+                    MessageBox.Show("No se pudo registrar el servicio");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("No se pudo registrar el servicio",
-                    "Error", MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Error al registrar",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-
 
 
         }
@@ -225,6 +227,11 @@ namespace Carwash_T3
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             Limpiar();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
         }
     }
     

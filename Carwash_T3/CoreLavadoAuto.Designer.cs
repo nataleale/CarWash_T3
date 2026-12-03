@@ -134,13 +134,13 @@
             this.groupBox1.TabIndex = 22;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Datos del servicio";
+            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // txtCodigoLavado
             // 
             this.txtCodigoLavado.BackColor = System.Drawing.SystemColors.Control;
             this.txtCodigoLavado.Location = new System.Drawing.Point(6, 34);
             this.txtCodigoLavado.Name = "txtCodigoLavado";
-            this.txtCodigoLavado.ReadOnly = true;
             this.txtCodigoLavado.Size = new System.Drawing.Size(204, 20);
             this.txtCodigoLavado.TabIndex = 29;
             // 
